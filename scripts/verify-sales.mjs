@@ -12,8 +12,8 @@ const browser = await chromium.launch({ channel: 'msedge', headless: true });
 const results = [], errors = [];
 const whatsappUrl = 'https://wa.me/5514981335318?text=Hi%20Karlos%2C%20I%20found%20your%20portfolio%20and%20I%27d%20like%20to%20talk%20about%20a%20project.';
 const messages = {
-  en: { whatsapp: "Hi Karlos, I found your portfolio and I'd like to talk about a project.", subject: 'Project inquiry', body: "Hi Karlos,\nI found your portfolio and I'd like to talk about a project.", headline: 'Software for work that shouldn’t stay manual.' },
-  pt: { whatsapp: 'Olá Karlos, encontrei seu portfólio e gostaria de conversar sobre um projeto.', subject: 'Contato pelo portfólio', body: 'Olá Karlos,\nEncontrei seu portfólio e gostaria de conversar sobre um projeto.', headline: 'Software para processos que não deveriam continuar manuais.' },
+  en: { whatsapp: "Hi Karlos, I found your portfolio and I'd like to talk about a project.", subject: 'Project inquiry', body: "Hi Karlos,\nI found your portfolio and I'd like to talk about a project.", headline: 'Less manual work. More control.' },
+  pt: { whatsapp: 'Olá Karlos, encontrei seu portfólio e gostaria de conversar sobre um projeto.', subject: 'Contato pelo portfólio', body: 'Olá Karlos,\nEncontrei seu portfólio e gostaria de conversar sobre um projeto.', headline: 'Menos trabalho manual. Mais controle da operação.' },
 };
 const geometry = page => page.locator('header, main > section, .services, #work, .project, .project img, .approach, footer, .hero-actions a, .contact-actions a').evaluateAll(els => els.map(el => {
   const r = el.getBoundingClientRect(); return [r.x, r.y + scrollY, r.width, r.height];
@@ -55,7 +55,8 @@ try {
       if (await page.evaluate(() => localStorage.getItem('karlos-portfolio-language')) !== locale) throw new Error('Wrong stored locale');
     }
     if (await page.locator('h1').count() !== 1) throw new Error('Unexpected page hierarchy');
-    if (await page.locator('.project').count() !== 3) throw new Error('Must contain exactly three projects');
+    if (await page.locator('.project').count() !== 3) throw new Error('Must contain exactly three featured projects');
+    if (await page.locator('.additional-work .services-grid > div').count() !== 2) throw new Error('Missing additional completed projects');
     if (await page.locator('.project img').count() !== 2) throw new Error('Unexpected project imagery');
     if (await page.locator('canvas, iframe, video').count()) throw new Error('Heavy or invented visual remains');
     if (await page.locator('body *').evaluateAll(els => els.some(el => ['sticky', 'fixed'].includes(getComputedStyle(el).position)))) throw new Error('Pinned layout remains');

@@ -236,3 +236,8 @@ a:hover > .link-arrow { transform: translate(2px, -2px); }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+.additional-work { border-top: 1px solid #0b0b0b26; border-bottom: none; }
+.additional-work .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+.additional-work .services-grid p { max-width: 550px; }
+@media (max-width: 520px) { .additional-work .services-grid { grid-template-columns: 1fr; } }

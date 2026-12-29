@@ -113,6 +113,10 @@ export default function Home() {
             <div className="project-visual">{"image" in project ? <Image src={project.image!} width={project.width} height={project.height} alt={t.projects[index].alt} sizes="(min-width: 1000px) 55vw, 94vw" /> : automationDiagram()}</div>
           </article>)}
         </section>
+        <section className="services additional-work section-shell" aria-labelledby="additional-work-title">
+          <h2 id="additional-work-title">{copy(c => c.additionalWork.title)}</h2>
+          <div className="services-grid">{t.additionalWork.items.map((_, index) => <div key={index}><h3>{copy(c => c.additionalWork.items[index][0])}</h3><p>{copy(c => c.additionalWork.items[index][1])}</p></div>)}</div>
+        </section>
         <section className="approach section-shell" aria-labelledby="approach-title">
           <div><h2 id="approach-title">{copy(c => <>{c.approach.title}<br />{c.approach.secondLine}</>)}</h2><p>{copy(c => c.approach.description)}</p></div>
           <ol className="approach-flow" aria-label={t.approach.label}>{t.approach.steps.map((_, index) => <li key={index}>{copy(c => c.approach.steps[index])}</li>)}</ol>
